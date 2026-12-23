@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Villa ｜ 訂房練習</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<main>
+<header><strong>AURA VILLA</strong><span>課堂示範 · 無實際訂房效力</span></header>
+<h1>山居日曆</h1>
+{% for msg in get_flashed_messages() %}<p role="status">{{ msg }}</p>{% endfor %}
+<div class="layout">
+<form action="/book" method="post">
+<h2>新增訂房</h2>
+<p>暱稱會公開顯示，請只填虛構資料。</p>
+<input type="hidden" name="token" value="{{ session.token }}">
+<label>入住日期<input required type="date" name="check_in"></label>
+<label>退房日期<input required type="date" name="check_out"></label>
+<label>訂房暱稱<input required name="name" maxlength="24" placeholder="例如 小山"></label>
+<label>模擬電話<input required type="tel" name="phone" pattern="[0-9]{8,15}" value="0000000000"></label>
+<label>房號<select name="room">{% for r in rooms %}<option>{{ r }}</option>{% endfor %}</select></label>
+<button>送出示範訂單</button>
+</form>
+<section><h2>Aura Villa 訂房紀錄</h2><p>依新增時間排序，最多顯示 50 筆。</p>
+<table><thead><tr><th>入住</th><th>退房</th><th>房號</th><th>暱稱</th></tr></thead>
+<tbody>{% for a,b,n,r in data %}<tr><td>{{ a }}</td><td>{{ b }}</td><td>{{ r|join('、') }}</td><td>{{ n }}</td></tr>
+{% else %}<tr><td colspan="4">目前沒有訂房紀錄</td></tr>{% endfor %}</tbody></table></section>
+</div></main></html>
